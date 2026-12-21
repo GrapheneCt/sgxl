@@ -1,0 +1,113 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.33026.149
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sgxl", "sgxl\sgxl.vcxproj", "{B7DDD51B-C88D-4C05-BAFA-735F3B75B350}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0E829361-F895-46BC-9379-1717C0FF0182}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "basic_test", "tests\basic_test\basic_test.vcxproj", "{5B875427-A1A4-492E-9EA2-274DF3D6E1B2}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350} = {B7DDD51B-C88D-4C05-BAFA-735F3B75B350}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sgxl_smoke", "tests\sgxl_smoke\sgxl_smoke.vcxproj", "{3DBB778F-D178-4273-9066-71579371A8B4}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350} = {B7DDD51B-C88D-4C05-BAFA-735F3B75B350}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "shader_probe", "tests\shader_probe\shader_probe.vcxproj", "{A7C31E45-3D2B-4F8C-9B61-2E5D8A0C4F17}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350} = {B7DDD51B-C88D-4C05-BAFA-735F3B75B350}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gl1_test", "tests\gl1_test\gl1_test.vcxproj", "{D368BCCB-213E-4AD2-A14A-7BE3DBF69E61}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350} = {B7DDD51B-C88D-4C05-BAFA-735F3B75B350}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gl2_test", "tests\gl2_test\gl2_test.vcxproj", "{CD6A1B3B-A1B7-4B90-83EA-D8802EE266AE}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350} = {B7DDD51B-C88D-4C05-BAFA-735F3B75B350}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "clear_test", "tests\clear_test\clear_test.vcxproj", "{F4089AC1-6E83-4D7F-A2D5-9A3E23CE0259}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350} = {B7DDD51B-C88D-4C05-BAFA-735F3B75B350}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "core_test", "tests\core_test\core_test.vcxproj", "{9C2E4A51-7F3D-4B62-9A11-5C6D2E8F4A70}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350} = {B7DDD51B-C88D-4C05-BAFA-735F3B75B350}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "multi_program_test", "tests\multi_program_test\multi_program_test.vcxproj", "{9715A237-A331-4DEB-A9A3-C95E9B7BCEB8}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350} = {B7DDD51B-C88D-4C05-BAFA-735F3B75B350}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "texture_test", "tests\texture_test\texture_test.vcxproj", "{56E20439-A666-4F2A-A854-59BE07CF5D58}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350} = {B7DDD51B-C88D-4C05-BAFA-735F3B75B350}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "vitaGL_samples", "tests\vitaGL_samples\vitaGL_samples.vcxproj", "{113A8624-7406-4ABB-A80A-2B31C55D24B6}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350} = {B7DDD51B-C88D-4C05-BAFA-735F3B75B350}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|PSVita = Debug|PSVita
+		Release|PSVita = Release|PSVita
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350}.Debug|PSVita.ActiveCfg = Debug|PSVita
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350}.Debug|PSVita.Build.0 = Debug|PSVita
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350}.Release|PSVita.ActiveCfg = Release|PSVita
+		{B7DDD51B-C88D-4C05-BAFA-735F3B75B350}.Release|PSVita.Build.0 = Release|PSVita
+		{5B875427-A1A4-492E-9EA2-274DF3D6E1B2}.Debug|PSVita.ActiveCfg = Debug|PSVita
+		{5B875427-A1A4-492E-9EA2-274DF3D6E1B2}.Debug|PSVita.Build.0 = Debug|PSVita
+		{5B875427-A1A4-492E-9EA2-274DF3D6E1B2}.Release|PSVita.ActiveCfg = Release|PSVita
+		{5B875427-A1A4-492E-9EA2-274DF3D6E1B2}.Release|PSVita.Build.0 = Release|PSVita
+		{3DBB778F-D178-4273-9066-71579371A8B4}.Debug|PSVita.ActiveCfg = Debug|PSVita
+		{3DBB778F-D178-4273-9066-71579371A8B4}.Release|PSVita.ActiveCfg = Release|PSVita
+		{A7C31E45-3D2B-4F8C-9B61-2E5D8A0C4F17}.Debug|PSVita.ActiveCfg = Debug|PSVita
+		{A7C31E45-3D2B-4F8C-9B61-2E5D8A0C4F17}.Release|PSVita.ActiveCfg = Release|PSVita
+		{D368BCCB-213E-4AD2-A14A-7BE3DBF69E61}.Debug|PSVita.ActiveCfg = Debug|PSVita
+		{D368BCCB-213E-4AD2-A14A-7BE3DBF69E61}.Release|PSVita.ActiveCfg = Release|PSVita
+		{CD6A1B3B-A1B7-4B90-83EA-D8802EE266AE}.Debug|PSVita.ActiveCfg = Debug|PSVita
+		{CD6A1B3B-A1B7-4B90-83EA-D8802EE266AE}.Release|PSVita.ActiveCfg = Release|PSVita
+		{F4089AC1-6E83-4D7F-A2D5-9A3E23CE0259}.Debug|PSVita.ActiveCfg = Debug|PSVita
+		{F4089AC1-6E83-4D7F-A2D5-9A3E23CE0259}.Release|PSVita.ActiveCfg = Release|PSVita
+		{9C2E4A51-7F3D-4B62-9A11-5C6D2E8F4A70}.Debug|PSVita.ActiveCfg = Debug|PSVita
+		{9C2E4A51-7F3D-4B62-9A11-5C6D2E8F4A70}.Debug|PSVita.Build.0 = Debug|PSVita
+		{9C2E4A51-7F3D-4B62-9A11-5C6D2E8F4A70}.Release|PSVita.ActiveCfg = Release|PSVita
+		{9C2E4A51-7F3D-4B62-9A11-5C6D2E8F4A70}.Release|PSVita.Build.0 = Release|PSVita
+		{9715A237-A331-4DEB-A9A3-C95E9B7BCEB8}.Debug|PSVita.ActiveCfg = Debug|PSVita
+		{9715A237-A331-4DEB-A9A3-C95E9B7BCEB8}.Release|PSVita.ActiveCfg = Release|PSVita
+		{56E20439-A666-4F2A-A854-59BE07CF5D58}.Debug|PSVita.ActiveCfg = Debug|PSVita
+		{56E20439-A666-4F2A-A854-59BE07CF5D58}.Release|PSVita.ActiveCfg = Release|PSVita
+		{113A8624-7406-4ABB-A80A-2B31C55D24B6}.Debug|PSVita.ActiveCfg = Debug|PSVita
+		{113A8624-7406-4ABB-A80A-2B31C55D24B6}.Release|PSVita.ActiveCfg = Release|PSVita
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5B875427-A1A4-492E-9EA2-274DF3D6E1B2} = {0E829361-F895-46BC-9379-1717C0FF0182}
+		{3DBB778F-D178-4273-9066-71579371A8B4} = {0E829361-F895-46BC-9379-1717C0FF0182}
+		{A7C31E45-3D2B-4F8C-9B61-2E5D8A0C4F17} = {0E829361-F895-46BC-9379-1717C0FF0182}
+		{D368BCCB-213E-4AD2-A14A-7BE3DBF69E61} = {0E829361-F895-46BC-9379-1717C0FF0182}
+		{CD6A1B3B-A1B7-4B90-83EA-D8802EE266AE} = {0E829361-F895-46BC-9379-1717C0FF0182}
+		{F4089AC1-6E83-4D7F-A2D5-9A3E23CE0259} = {0E829361-F895-46BC-9379-1717C0FF0182}
+		{9C2E4A51-7F3D-4B62-9A11-5C6D2E8F4A70} = {0E829361-F895-46BC-9379-1717C0FF0182}
+		{9715A237-A331-4DEB-A9A3-C95E9B7BCEB8} = {0E829361-F895-46BC-9379-1717C0FF0182}
+		{56E20439-A666-4F2A-A854-59BE07CF5D58} = {0E829361-F895-46BC-9379-1717C0FF0182}
+		{113A8624-7406-4ABB-A80A-2B31C55D24B6} = {0E829361-F895-46BC-9379-1717C0FF0182}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {924DCB70-17E6-4AA2-8F73-4025C8D85C42}
+	EndGlobalSection
+EndGlobal

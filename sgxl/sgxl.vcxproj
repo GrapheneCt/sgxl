@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|PSVita">
+      <Configuration>Debug</Configuration>
+      <Platform>PSVita</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|PSVita">
+      <Configuration>Release</Configuration>
+      <Platform>PSVita</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{B7DDD51B-C88D-4C05-BAFA-735F3B75B350}</ProjectGuid>
+    <ProjectName>sgxl</ProjectName>
+    <RootNamespace>sgxl</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|PSVita'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|PSVita'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup Condition="'$(DebuggerFlavor)'=='PSVitaDebugger'" Label="OverrideDebuggerDefaults">
+    <!--LocalDebuggerCommand>$(TargetPath)</LocalDebuggerCommand-->
+    <!--LocalDebuggerReboot>false</LocalDebuggerReboot-->
+    <!--LocalDebuggerCommandArguments></LocalDebuggerCommandArguments-->
+    <!--LocalDebuggerTarget></LocalDebuggerTarget-->
+    <!--LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory-->
+    <!--LocalMappingFile></LocalMappingFile-->
+    <!--LocalRunCommandLine></LocalRunCommandLine-->
+  </PropertyGroup>
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|PSVita'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|PSVita'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|PSVita'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;SGXL_BUILD;SGXL_DEBUG;SGXL_OPTION_SHACCCG_EXT;SGXL_OPTION_MERGE_TRIANGLE_STRIPS;SGXL_OPTION_LOG_ENABLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)src;$(ProjectDir)src\backend\hw_port;$(SCE_PSP2_SDK_DIR)\target\include\vdsuite\user;$(SCE_PSP2_SDK_DIR)\target\include\vdsuite\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CppLanguageStd>Cpp11</CppLanguageStd>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>-lSceGpuEs4User_stub;-lSceGpuEs4ForUser_stub;-lSceDisplayUser_stub;-lSceDisplay_stub;-lSceKernel_stub;-lSceCtrl_stub;-lSceTouch_stub;-lSceDmacmgr_stub;-lSceDbg_stub;-lSceRtcUser_stub;-lSceShaccCg_stub_weak;-ltaihen_stub_weak;$(ProjectDir)lib\libSceGpuEs4User_pds_stub.a;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SCE_PSP2_SDK_DIR)\target\lib\vdsuite;$(SCE_PSP2_SDK_DIR)\target\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|PSVita'">
+    <ClCompile>
+      <PreprocessorDefinitions>NDEBUG;SGXL_BUILD;SGXL_OPTION_SHACCCG_EXT;SGXL_OPTION_MERGE_TRIANGLE_STRIPS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <OptimizationLevel>Level3</OptimizationLevel>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)src;$(ProjectDir)src\backend\hw_port;$(SCE_PSP2_SDK_DIR)\target\include\vdsuite\user;$(SCE_PSP2_SDK_DIR)\target\include\vdsuite\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CppLanguageStd>Cpp11</CppLanguageStd>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>-lSceGpuEs4User_stub;-lSceGpuEs4ForUser_stub;-lSceDisplayUser_stub;-lSceDisplay_stub;-lSceKernel_stub;-lSceCtrl_stub;-lSceTouch_stub;-lSceDmacmgr_stub;-lSceRtcUser_stub;-lSceShaccCg_stub_weak;-ltaihen_stub_weak;$(ProjectDir)lib\libSceGpuEs4User_pds_stub.a;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SCE_PSP2_SDK_DIR)\target\lib\vdsuite;$(SCE_PSP2_SDK_DIR)\target\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <InfoStripping>StripSymsAndDebug</InfoStripping>
+      <DataStripping>StripFuncsAndData</DataStripping>
+      <DuplicateStripping>true</DuplicateStripping>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- Optional build variants. Normal Debug/Release definitions are the direct lists above;
+       -VglCompat appends SGXL_OPTION_VGL_COMPAT and -DryRun appends
+       SGXL_OPTION_KICK_DRY_RUN without re-enabling the old *_DEF property chain. -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|PSVita' and '$(SGXL_VGL_COMPAT)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);SGXL_OPTION_VGL_COMPAT</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|PSVita' and '$(SGXL_VGL_COMPAT)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);SGXL_OPTION_VGL_COMPAT</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|PSVita' and '$(SGXL_KICK_DRY_RUN)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);SGXL_OPTION_KICK_DRY_RUN</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|PSVita' and '$(SGXL_KICK_DRY_RUN)'=='true'">
+    <ClCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);SGXL_OPTION_KICK_DRY_RUN</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <!-- Explicit per-file lists (generated by tools\gen_vs_project.py):
+         Visual Studio shows these in their folders via sgxl.vcxproj.filters,
+         and Add New Item appends to them normally. Re-run the tool after
+         adding files outside Visual Studio. -->
+    <ClInclude Include="include\EGL\egl.h" />
+    <ClInclude Include="include\EGL\eglext.h" />
+    <ClInclude Include="include\GLES2\gl2.h" />
+    <ClInclude Include="include\GLES2\gl2ext.h" />
+    <ClInclude Include="include\GLES2\gl2platform.h" />
+    <ClInclude Include="include\GLES\gl.h" />
+    <ClInclude Include="include\GLES\gl2.h" />
+    <ClInclude Include="include\GLES\glext.h" />
+    <ClInclude Include="include\GL\gl.h" />
+    <ClInclude Include="include\GL\glext.h" />
+    <ClInclude Include="include\KHR\khrplatform.h" />
+    <ClInclude Include="include\sgxl.h" />
+    <ClInclude Include="include\sgxl\egl.h" />
+    <ClInclude Include="include\sgxl\enums.h" />
+    <ClInclude Include="include\sgxl\gl1.h" />
+    <ClInclude Include="include\sgxl\gl2.h" />
+    <ClInclude Include="include\sgxl\sgxl.h" />
+    <ClInclude Include="include\sgxl\sgxl_core.h" />
+    <ClInclude Include="include\sgxl\sgxl_dialog.h" />
+    <ClInclude Include="include\sgxl\sgxl_ext.h" />
+    <ClInclude Include="include\sgxl\sgxl_hw_formats.h" />
+    <ClInclude Include="include\sgxl\sgxl_shader_pipeline.h" />
+    <ClInclude Include="include\sgxl\types.h" />
+    <ClInclude Include="include\vitaGL.h" />
+    <ClInclude Include="src\api\api_dispatch.h" />
+    <ClInclude Include="src\api\api_entry_helpers.h" />
+    <ClInclude Include="src\api\api_internal.h" />
+    <ClInclude Include="src\assets\shaders\generated\ffp_flat_gxp.h" />
+    <ClInclude Include="src\backend\backend_api.h" />
+    <ClInclude Include="src\backend\command_stream.h" />
+    <ClInclude Include="src\backend\display.h" />
+    <ClInclude Include="src\backend\draw_state_group.h" />
+    <ClInclude Include="src\backend\driver.h" />
+    <ClInclude Include="src\backend\gxm_constants.h" />
+    <ClInclude Include="src\backend\half_float.h" />
+    <ClInclude Include="src\backend\hw_bits.h" />
+    <ClInclude Include="src\backend\hw_port\eurasia\include4\services.h" />
+    <ClInclude Include="src\backend\hw_port\eurasia\include4\sgxapi.h" />
+    <ClInclude Include="src\backend\hw_port\img_defs.h" />
+    <ClInclude Include="src\backend\hw_port\img_list.h" />
+    <ClInclude Include="src\backend\hw_port\img_types.h" />
+    <ClInclude Include="src\backend\hw_port\mnemedefs.h" />
+    <ClInclude Include="src\backend\hw_port\pdumpdefs.h" />
+    <ClInclude Include="src\backend\hw_port\psp2_pvr_defs.h" />
+    <ClInclude Include="src\backend\hw_port\psp2_pvr_desc.h" />
+    <ClInclude Include="src\backend\hw_port\services.h" />
+    <ClInclude Include="src\backend\hw_port\servicesext.h" />
+    <ClInclude Include="src\backend\hw_port\sgx520defs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx530defs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx531defs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx535defs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx540defs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx540usedefs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx543_debug_defs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx543_v1.164defs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx543defs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx544_debug_defs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx544defs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx545defs.h" />
+    <ClInclude Include="src\backend\hw_port\sgx545usedefs.h" />
+    <ClInclude Include="src\backend\hw_port\sgxapi.h" />
+    <ClInclude Include="src\backend\hw_port\sgxapi_km.h" />
+    <ClInclude Include="src\backend\hw_port\sgxapiperf.h" />
+    <ClInclude Include="src\backend\hw_port\sgxcoretypes.h" />
+    <ClInclude Include="src\backend\hw_port\sgxdefs.h" />
+    <ClInclude Include="src\backend\hw_port\sgxerrata.h" />
+    <ClInclude Include="src\backend\hw_port\sgxfeaturedefs.h" />
+    <ClInclude Include="src\backend\hw_port\sgxima32usedefs.h" />
+    <ClInclude Include="src\backend\hw_port\sgxmpdefs.h" />
+    <ClInclude Include="src\backend\hw_port\sgxpdsdefs.h" />
+    <ClInclude Include="src\backend\hw_port\sgxphasusedefs.h" />
+    <ClInclude Include="src\backend\hw_port\sgxptladefs.h" />
+    <ClInclude Include="src\backend\hw_port\sgxusespecialbankdefs.h" />
+    <ClInclude Include="src\backend\hw_port\sgxvec34usedefs.h" />
+    <ClInclude Include="src\backend\hw_self_test.h" />
+    <ClInclude Include="src\backend\index_scan.h" />
+    <ClInclude Include="src\backend\kick_submission.h" />
+    <ClInclude Include="src\backend\memory.h" />
+    <ClInclude Include="src\backend\notify.h" />
+    <ClInclude Include="src\backend\pds_templates.h" />
+    <ClInclude Include="src\backend\pixel_readback.h" />
+    <ClInclude Include="src\backend\program.h" />
+    <ClInclude Include="src\backend\program_bundle_provider.h" />
+    <ClInclude Include="src\backend\program_bundle_provider_api.h" />
+    <ClInclude Include="src\backend\pvr_service_headers.h" />
+    <ClInclude Include="src\backend\render_backend.h" />
+    <ClInclude Include="src\backend\render_target.h" />
+    <ClInclude Include="src\backend\rt_layout.h" />
+    <ClInclude Include="src\backend\rt_self_check.h" />
+    <ClInclude Include="src\backend\sgx_hw.h" />
+    <ClInclude Include="src\backend\sgx_status_layout.h" />
+    <ClInclude Include="src\backend\streams\background.h" />
+    <ClInclude Include="src\backend\streams\code_ref.h" />
+    <ClInclude Include="src\backend\streams\kick_builder.h" />
+    <ClInclude Include="src\backend\streams\stream_sink.h" />
+    <ClInclude Include="src\backend\streams\vdm_encoder.h" />
+    <ClInclude Include="src\backend\texture_desc.h" />
+    <ClInclude Include="src\backend\texture_object.h" />
+    <ClInclude Include="src\backend\upload_convert.h" />
+    <ClInclude Include="src\backend\vertex_staging.h" />
+    <ClInclude Include="src\core\backend_install.h" />
+    <ClInclude Include="src\core\context.h" />
+    <ClInclude Include="src\core\dialog.h" />
+    <ClInclude Include="src\core\display_list.h" />
+    <ClInclude Include="src\core\egl_facade.h" />
+    <ClInclude Include="src\core\ffp_generator_bridge.h" />
+    <ClInclude Include="src\core\ffp_path.h" />
+    <ClInclude Include="src\core\ffp_types.h" />
+    <ClInclude Include="src\core\gl_extra.h" />
+    <ClInclude Include="src\core\immediate.h" />
+    <ClInclude Include="src\core\library.h" />
+    <ClInclude Include="src\core\matrices.h" />
+    <ClInclude Include="src\core\null_backend.h" />
+    <ClInclude Include="src\core\objects.h" />
+    <ClInclude Include="src\core\program_uniforms.h" />
+    <ClInclude Include="src\core\query_state.h" />
+    <ClInclude Include="src\core\readback.h" />
+    <ClInclude Include="src\core\state.h" />
+    <ClInclude Include="src\core\state_queries.h" />
+    <ClInclude Include="src\shaders\emit\blend.h" />
+    <ClInclude Include="src\shaders\emit\dms.h" />
+    <ClInclude Include="src\shaders\emit\emit_buffer.h" />
+    <ClInclude Include="src\shaders\emit\emit_common.h" />
+    <ClInclude Include="src\shaders\emit\kick_programs.h" />
+    <ClInclude Include="src\shaders\emit\output_format.h" />
+    <ClInclude Include="src\shaders\emit\pds_program.h" />
+    <ClInclude Include="src\shaders\emit\usse_program.h" />
+    <ClInclude Include="src\shaders\emit\variant_plan.h" />
+    <ClInclude Include="src\shaders\emit\vertex_unpack.h" />
+    <ClInclude Include="src\shaders\ffp_shader_generator.h" />
+    <ClInclude Include="src\shaders\fragment_texture_state.h" />
+    <ClInclude Include="src\shaders\frame_kick_bundle.h" />
+    <ClInclude Include="src\shaders\frame_kick_bundle_adapter.h" />
+    <ClInclude Include="src\shaders\gxp_reflector.h" />
+    <ClInclude Include="src\shaders\program_cache.h" />
+    <ClInclude Include="src\shaders\program_layer.h" />
+    <ClInclude Include="src\shaders\provider_pipeline.h" />
+    <ClInclude Include="src\shaders\shacccg_ext\sce_intrinsics.h" />
+    <ClInclude Include="src\shaders\shacccg_ext\shacccg_ext.h" />
+    <ClInclude Include="src\shaders\shaccg_compiler.h" />
+    <ClInclude Include="src\shaders\shader_lock.h" />
+    <ClInclude Include="src\shaders\shader_pipeline.h" />
+    <ClInclude Include="src\shaders\shader_program.h" />
+    <ClInclude Include="src\shaders\shader_types.h" />
+    <ClInclude Include="src\shaders\translator\cg_templates.h" />
+    <ClInclude Include="src\shaders\translator\ffp_templates.h" />
+    <ClInclude Include="src\shaders\translator\glsl_const.h" />
+    <ClInclude Include="src\shaders\translator\glsl_expression.h" />
+    <ClInclude Include="src\shaders\translator\glsl_preprocessor.h" />
+    <ClInclude Include="src\shaders\translator\glsl_stage.h" />
+    <ClInclude Include="src\shaders\translator\glsl_texture_size_name.h" />
+    <ClInclude Include="src\shaders\translator\glsl_token.h" />
+    <ClInclude Include="src\shaders\translator\glsl_translator.h" />
+    <ClInclude Include="src\shaders\translator\shader_text.h" />
+    <ClInclude Include="src\shaders\viewport_words.h" />
+    <ClInclude Include="src\shaders\vita_gl_pipeline.h" />
+    <ClInclude Include="src\utils\common_types.h" />
+    <ClInclude Include="src\utils\compressed_texture.h" />
+    <ClInclude Include="src\utils\dbg.h" />
+    <ClInclude Include="src\utils\eac_utils.h" />
+    <ClInclude Include="src\utils\export.h" />
+    <ClInclude Include="src\utils\heap.h" />
+    <ClInclude Include="src\utils\heap_internal.h" />
+    <ClInclude Include="src\utils\math.h" />
+    <ClInclude Include="src\utils\mem.h" />
+    <ClInclude Include="src\utils\options.h" />
+    <ClInclude Include="src\utils\runtime_options.h" />
+    <ClInclude Include="src\utils\time.h" />
+    <ClInclude Include="src\utils\tuning_options.h" />
+    <ClCompile Include="src\api\api_dispatch.cpp" />
+    <ClCompile Include="src\api\api_stub_surface.cpp" />
+    <ClCompile Include="src\api\api_stubs.cpp" />
+    <ClCompile Include="src\api\egl_impl.cpp" />
+    <ClCompile Include="src\api\gl1_impl.cpp" />
+    <ClCompile Include="src\api\gl_impl.cpp" />
+    <ClCompile Include="src\api\sgxl_core_impl.cpp" />
+    <ClCompile Include="src\api\sgxl_ext_impl.cpp" />
+    <ClCompile Include="src\api\vgl_api.cpp" />
+    <ClCompile Include="src\backend\command_stream.cpp" />
+    <ClCompile Include="src\backend\display.cpp" />
+    <ClCompile Include="src\backend\driver.cpp" />
+    <ClCompile Include="src\backend\hw_self_test.cpp" />
+    <ClCompile Include="src\backend\kick_submission.cpp" />
+    <ClCompile Include="src\backend\memory.cpp" />
+    <ClCompile Include="src\backend\notify.cpp" />
+    <ClCompile Include="src\backend\pds_templates.cpp" />
+    <ClCompile Include="src\backend\pixel_readback.cpp" />
+    <ClCompile Include="src\backend\program.cpp" />
+    <ClCompile Include="src\backend\program_bundle_provider.cpp" />
+    <ClCompile Include="src\backend\render_backend.cpp" />
+    <ClCompile Include="src\backend\render_target.cpp" />
+    <ClCompile Include="src\backend\rt_layout.cpp" />
+    <ClCompile Include="src\backend\rt_self_check.cpp" />
+    <ClCompile Include="src\backend\streams\background.cpp" />
+    <ClCompile Include="src\backend\streams\code_ref.cpp" />
+    <ClCompile Include="src\backend\streams\kick_builder.cpp" />
+    <ClCompile Include="src\backend\streams\stream_sink.cpp" />
+    <ClCompile Include="src\backend\streams\vdm_encoder.cpp" />
+    <ClCompile Include="src\backend\texture_desc.cpp" />
+    <ClCompile Include="src\backend\texture_object.cpp" />
+    <ClCompile Include="src\core\backend_install.cpp" />
+    <ClCompile Include="src\core\context.cpp" />
+    <ClCompile Include="src\core\context_draw.cpp" />
+    <ClCompile Include="src\core\context_objects.cpp" />
+    <ClCompile Include="src\core\dialog.cpp" />
+    <ClCompile Include="src\core\display_list.cpp" />
+    <ClCompile Include="src\core\egl_facade.cpp" />
+    <ClCompile Include="src\core\ffp_generator_bridge.cpp" />
+    <ClCompile Include="src\core\ffp_path.cpp" />
+    <ClCompile Include="src\core\gl_extra.cpp" />
+    <ClCompile Include="src\core\immediate.cpp" />
+    <ClCompile Include="src\core\library.cpp" />
+    <ClCompile Include="src\core\matrices.cpp" />
+    <ClCompile Include="src\core\null_backend.cpp" />
+    <ClCompile Include="src\core\objects.cpp" />
+    <ClCompile Include="src\core\program_uniforms.cpp" />
+    <ClCompile Include="src\core\readback.cpp" />
+    <ClCompile Include="src\core\state.cpp" />
+    <ClCompile Include="src\core\state_queries.cpp" />
+    <ClCompile Include="src\sgxl_module.cpp" />
+    <ClCompile Include="src\shaders\emit\blend.cpp" />
+    <ClCompile Include="src\shaders\emit\dms.cpp" />
+    <ClCompile Include="src\shaders\emit\emit_buffer.cpp" />
+    <ClCompile Include="src\shaders\emit\emit_common.cpp" />
+    <ClCompile Include="src\shaders\emit\kick_programs.cpp" />
+    <ClCompile Include="src\shaders\emit\output_format.cpp" />
+    <ClCompile Include="src\shaders\emit\pds_program.cpp" />
+    <ClCompile Include="src\shaders\emit\usse_program.cpp" />
+    <ClCompile Include="src\shaders\emit\variant_plan.cpp" />
+    <ClCompile Include="src\shaders\emit\vertex_unpack.cpp" />
+    <ClCompile Include="src\shaders\ffp_shader_generator.cpp" />
+    <ClCompile Include="src\shaders\fragment_texture_state.cpp" />
+    <ClCompile Include="src\shaders\frame_kick_bundle.cpp" />
+    <ClCompile Include="src\shaders\gxp_reflector.cpp" />
+    <ClCompile Include="src\shaders\program_cache.cpp" />
+    <ClCompile Include="src\shaders\program_layer.cpp" />
+    <ClCompile Include="src\shaders\provider_pipeline.cpp" />
+    <ClCompile Include="src\shaders\sgxl_shader_pipeline_api.cpp" />
+    <ClCompile Include="src\shaders\shacccg_ext\shacccg_ext.cpp" />
+    <ClCompile Include="src\shaders\shacccg_ext\shacccg_ext_oop.cpp" />
+    <ClCompile Include="src\shaders\shaccg_compiler.cpp" />
+    <ClCompile Include="src\shaders\shader_pipeline.cpp" />
+    <ClCompile Include="src\shaders\shader_program.cpp" />
+    <ClCompile Include="src\shaders\shader_types.cpp" />
+    <ClCompile Include="src\shaders\translator\ffp_templates.cpp" />
+    <ClCompile Include="src\shaders\translator\glsl_expression.cpp" />
+    <ClCompile Include="src\shaders\translator\glsl_preprocessor.cpp" />
+    <ClCompile Include="src\shaders\translator\glsl_stage.cpp" />
+    <ClCompile Include="src\shaders\translator\glsl_translator.cpp" />
+    <ClCompile Include="src\shaders\vita_gl_pipeline.cpp" />
+    <ClCompile Include="src\utils\compressed_texture.cpp" />
+    <ClCompile Include="src\utils\dbg.cpp" />
+    <ClCompile Include="src\utils\eac_utils.cpp" />
+    <ClCompile Include="src\utils\etc_utils.cpp" />
+    <ClCompile Include="src\utils\heap.c" />
+    <ClCompile Include="src\utils\mem.cpp" />
+    <ClCompile Include="src\utils\runtime_options.cpp" />
+    <ClCompile Include="src\utils\time.cpp" />
+  </ItemGroup>
+  <Import Condition="'$(ConfigurationType)' == 'Makefile' and Exists('$(VCTargetsPath)\Platforms\$(Platform)\SCE.Makefile.$(Platform).targets')" Project="$(VCTargetsPath)\Platforms\$(Platform)\SCE.Makefile.$(Platform).targets" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

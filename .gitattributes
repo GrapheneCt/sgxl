@@ -1,0 +1,2 @@
+# Verbatim GPU header copies from the PVR_PSP2 DDK: never normalize line endings.
+sgxl/src/backend/hw_port/** -text
