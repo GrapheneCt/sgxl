@@ -1,4 +1,4 @@
-# Generated public branch: only build inputs, README.md and the two SDK manuals are tracked.
+# Generated public branch: only build inputs, LICENSE, README.md and the two SDK manuals are tracked.
 # Everything else is intentionally excluded. Develop on the full local branch
 # and regenerate this branch with tools/publish_public.ps1.
 /*
