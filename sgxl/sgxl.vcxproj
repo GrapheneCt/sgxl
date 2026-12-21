@@ -50,6 +50,7 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)src;$(ProjectDir)src\backend\hw_port;$(SCE_PSP2_SDK_DIR)\target\include\vdsuite\user;$(SCE_PSP2_SDK_DIR)\target\include\vdsuite\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CppLanguageStd>Cpp11</CppLanguageStd>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <AdditionalDependencies>-lSceGpuEs4User_stub;-lSceGpuEs4ForUser_stub;-lSceDisplayUser_stub;-lSceDisplay_stub;-lSceKernel_stub;-lSceCtrl_stub;-lSceTouch_stub;-lSceDmacmgr_stub;-lSceDbg_stub;-lSceRtcUser_stub;-lSceShaccCg_stub_weak;-ltaihen_stub_weak;$(ProjectDir)lib\libSceGpuEs4User_pds_stub.a;%(AdditionalDependencies)</AdditionalDependencies>
@@ -63,6 +64,7 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)src;$(ProjectDir)src\backend\hw_port;$(SCE_PSP2_SDK_DIR)\target\include\vdsuite\user;$(SCE_PSP2_SDK_DIR)\target\include\vdsuite\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CppLanguageStd>Cpp11</CppLanguageStd>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <AdditionalDependencies>-lSceGpuEs4User_stub;-lSceGpuEs4ForUser_stub;-lSceDisplayUser_stub;-lSceDisplay_stub;-lSceKernel_stub;-lSceCtrl_stub;-lSceTouch_stub;-lSceDmacmgr_stub;-lSceRtcUser_stub;-lSceShaccCg_stub_weak;-ltaihen_stub_weak;$(ProjectDir)lib\libSceGpuEs4User_pds_stub.a;%(AdditionalDependencies)</AdditionalDependencies>
